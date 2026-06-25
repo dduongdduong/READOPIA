@@ -1,0 +1,599 @@
+USE [master]
+GO
+/****** Object:  Database [READOPIA]    Script Date: 29-May-26 06:07:50 PM ******/
+CREATE DATABASE [READOPIA]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'READOPIA', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\READOPIA.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'READOPIA_log', FILENAME = N'C:\Program Files\Microsoft SQL Server\MSSQL17.MSSQLSERVER\MSSQL\DATA\READOPIA_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT, LEDGER = OFF
+GO
+ALTER DATABASE [READOPIA] SET COMPATIBILITY_LEVEL = 170
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [READOPIA].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [READOPIA] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [READOPIA] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [READOPIA] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [READOPIA] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [READOPIA] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [READOPIA] SET AUTO_CLOSE OFF 
+GO
+ALTER DATABASE [READOPIA] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [READOPIA] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [READOPIA] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [READOPIA] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [READOPIA] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [READOPIA] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [READOPIA] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [READOPIA] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [READOPIA] SET  DISABLE_BROKER 
+GO
+ALTER DATABASE [READOPIA] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [READOPIA] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [READOPIA] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [READOPIA] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [READOPIA] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [READOPIA] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [READOPIA] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [READOPIA] SET RECOVERY FULL 
+GO
+ALTER DATABASE [READOPIA] SET  MULTI_USER 
+GO
+ALTER DATABASE [READOPIA] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [READOPIA] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [READOPIA] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [READOPIA] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [READOPIA] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [READOPIA] SET OPTIMIZED_LOCKING = OFF 
+GO
+ALTER DATABASE [READOPIA] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [READOPIA] SET QUERY_STORE = ON
+GO
+ALTER DATABASE [READOPIA] SET QUERY_STORE (OPERATION_MODE = READ_WRITE, CLEANUP_POLICY = (STALE_QUERY_THRESHOLD_DAYS = 30), DATA_FLUSH_INTERVAL_SECONDS = 900, INTERVAL_LENGTH_MINUTES = 60, MAX_STORAGE_SIZE_MB = 1000, QUERY_CAPTURE_MODE = AUTO, SIZE_BASED_CLEANUP_MODE = AUTO, MAX_PLANS_PER_QUERY = 200, WAIT_STATS_CAPTURE_MODE = ON)
+GO
+USE [READOPIA]
+GO
+/****** Object:  Table [dbo].[Achievements]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Achievements](
+	[AchievementID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[BadgeName] [nvarchar](100) NOT NULL,
+	[UnlockedDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[AchievementID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[BookCategories]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[BookCategories](
+	[BookID] [int] NOT NULL,
+	[CategoryID] [int] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BookID] ASC,
+	[CategoryID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Books]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Books](
+	[BookID] [int] IDENTITY(1,1) NOT NULL,
+	[Title] [nvarchar](255) NOT NULL,
+	[Author] [nvarchar](150) NOT NULL,
+	[Stock] [int] NULL,
+	[eBookURL] [varchar](500) NULL,
+	[Description] [nvarchar](max) NULL,
+	[CoverImageURL] [varchar](500) NULL,
+	[PublishedYear] [int] NULL,
+	[Language] [nvarchar](50) NULL,
+	[PageCount] [int] NULL,
+	[AverageRating] [decimal](3, 2) NULL,
+	[TotalReads] [int] NULL,
+	[TotalFavorites] [int] NULL,
+	[IsPremium] [bit] NULL,
+	[IsAvailable] [bit] NULL,
+	[CreatedAt] [datetime] NULL,
+	[UpdatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[BookID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Categories]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Categories](
+	[CategoryID] [int] IDENTITY(1,1) NOT NULL,
+	[CategoryName] [nvarchar](100) NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[CategoryID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[CategoryName] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Challenges]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Challenges](
+	[ChallengeID] [int] IDENTITY(1,1) NOT NULL,
+	[Title] [nvarchar](200) NOT NULL,
+	[Description] [nvarchar](500) NULL,
+	[TargetEXP] [int] NOT NULL,
+	[RewardGems] [int] NOT NULL,
+	[StartDate] [date] NOT NULL,
+	[EndDate] [date] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ChallengeID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ChatMessages]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ChatMessages](
+	[MessageID] [int] IDENTITY(1,1) NOT NULL,
+	[SenderID] [int] NOT NULL,
+	[Content] [nvarchar](max) NOT NULL,
+	[SentTime] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[MessageID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Notifications]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Notifications](
+	[NotificationID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[Title] [nvarchar](200) NOT NULL,
+	[Content] [nvarchar](500) NOT NULL,
+	[IsRead] [bit] NULL,
+	[CreatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[NotificationID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[ReadingProgress]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[ReadingProgress](
+	[UserID] [int] NOT NULL,
+	[BookID] [int] NOT NULL,
+	[CurrentChapter] [int] NULL,
+	[CurrentPage] [int] NULL,
+	[LastReadDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC,
+	[BookID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Redemptions]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Redemptions](
+	[RedemptionID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[RewardID] [int] NOT NULL,
+	[RedeemDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RedemptionID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Reviews]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Reviews](
+	[ReviewID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[BookID] [int] NOT NULL,
+	[Rating] [int] NULL,
+	[Comment] [nvarchar](max) NULL,
+	[ReviewDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[ReviewID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Rewards]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Rewards](
+	[RewardID] [int] IDENTITY(1,1) NOT NULL,
+	[RewardName] [nvarchar](200) NOT NULL,
+	[CostGems] [int] NOT NULL,
+	[Stock] [int] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[RewardID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Transactions]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Transactions](
+	[TransactionID] [int] IDENTITY(1,1) NOT NULL,
+	[UserID] [int] NOT NULL,
+	[BookID] [int] NOT NULL,
+	[BorrowDate] [datetime] NULL,
+	[DueDate] [datetime] NOT NULL,
+	[ReturnDate] [datetime] NULL,
+	[FineGems] [int] NULL,
+	[Status] [nvarchar](50) NULL,
+	[TransactionType] [varchar](30) NULL,
+	[IsReturned] [bit] NULL,
+	[ReturnedLate] [bit] NULL,
+	[RenewCount] [int] NULL,
+	[Notes] [nvarchar](255) NULL,
+	[CreatedAt] [datetime] NULL,
+	[UpdatedAt] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[TransactionID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserChallenges]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserChallenges](
+	[UserID] [int] NOT NULL,
+	[ChallengeID] [int] NOT NULL,
+	[ProgressEXP] [int] NULL,
+	[IsCompleted] [bit] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC,
+	[ChallengeID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[UserFollows]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[UserFollows](
+	[FollowerID] [int] NOT NULL,
+	[FolloweeID] [int] NOT NULL,
+	[FollowDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[FollowerID] ASC,
+	[FolloweeID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Users]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Users](
+	[UserID] [int] IDENTITY(1,1) NOT NULL,
+	[Username] [varchar](50) NOT NULL,
+	[PasswordHash] [varchar](255) NOT NULL,
+	[FullName] [nvarchar](100) NOT NULL,
+	[UserLevel] [int] NULL,
+	[CurrentEXP] [int] NULL,
+	[Gems] [int] NULL,
+	[Email] [varchar](100) NULL,
+	[Role] [varchar](20) NOT NULL,
+	[AvatarURL] [varchar](500) NULL,
+	[Bio] [nvarchar](255) NULL,
+	[CreatedAt] [datetime] NOT NULL,
+	[UpdatedAt] [datetime] NOT NULL,
+	[LastLogin] [datetime] NULL,
+	[IsActive] [bit] NOT NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY],
+UNIQUE NONCLUSTERED 
+(
+	[Username] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+/****** Object:  Table [dbo].[Wishlists]    Script Date: 29-May-26 06:07:51 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[Wishlists](
+	[UserID] [int] NOT NULL,
+	[BookID] [int] NOT NULL,
+	[AddedDate] [datetime] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[UserID] ASC,
+	[BookID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Books_Title]    Script Date: 29-May-26 06:07:51 PM ******/
+CREATE NONCLUSTERED INDEX [IX_Books_Title] ON [dbo].[Books]
+(
+	[Title] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Transactions_BookID]    Script Date: 29-May-26 06:07:51 PM ******/
+CREATE NONCLUSTERED INDEX [IX_Transactions_BookID] ON [dbo].[Transactions]
+(
+	[BookID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_Transactions_Status]    Script Date: 29-May-26 06:07:51 PM ******/
+CREATE NONCLUSTERED INDEX [IX_Transactions_Status] ON [dbo].[Transactions]
+(
+	[Status] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  Index [IX_Transactions_UserID]    Script Date: 29-May-26 06:07:51 PM ******/
+CREATE NONCLUSTERED INDEX [IX_Transactions_UserID] ON [dbo].[Transactions]
+(
+	[UserID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+ALTER TABLE [dbo].[Achievements] ADD  DEFAULT (getdate()) FOR [UnlockedDate]
+GO
+ALTER TABLE [dbo].[Books] ADD  DEFAULT ((0)) FOR [Stock]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_Language]  DEFAULT ('Vietnamese') FOR [Language]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_AverageRating]  DEFAULT ((0)) FOR [AverageRating]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_TotalReads]  DEFAULT ((0)) FOR [TotalReads]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_TotalFavorites]  DEFAULT ((0)) FOR [TotalFavorites]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_IsPremium]  DEFAULT ((0)) FOR [IsPremium]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_IsAvailable]  DEFAULT ((1)) FOR [IsAvailable]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_CreatedAt]  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Books] ADD  CONSTRAINT [DF_Books_UpdatedAt]  DEFAULT (getdate()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[ChatMessages] ADD  DEFAULT (getdate()) FOR [SentTime]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT ((0)) FOR [IsRead]
+GO
+ALTER TABLE [dbo].[Notifications] ADD  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[ReadingProgress] ADD  DEFAULT ((1)) FOR [CurrentChapter]
+GO
+ALTER TABLE [dbo].[ReadingProgress] ADD  DEFAULT ((1)) FOR [CurrentPage]
+GO
+ALTER TABLE [dbo].[ReadingProgress] ADD  DEFAULT (getdate()) FOR [LastReadDate]
+GO
+ALTER TABLE [dbo].[Redemptions] ADD  DEFAULT (getdate()) FOR [RedeemDate]
+GO
+ALTER TABLE [dbo].[Reviews] ADD  DEFAULT (getdate()) FOR [ReviewDate]
+GO
+ALTER TABLE [dbo].[Rewards] ADD  DEFAULT ((0)) FOR [Stock]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  DEFAULT (getdate()) FOR [BorrowDate]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  DEFAULT ((0)) FOR [FineGems]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  DEFAULT (N'Đang mượn') FOR [Status]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  CONSTRAINT [DF_Transactions_TransactionType]  DEFAULT ('BORROW') FOR [TransactionType]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  CONSTRAINT [DF_Transactions_IsReturned]  DEFAULT ((0)) FOR [IsReturned]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  CONSTRAINT [DF_Transactions_ReturnedLate]  DEFAULT ((0)) FOR [ReturnedLate]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  CONSTRAINT [DF_Transactions_RenewCount]  DEFAULT ((0)) FOR [RenewCount]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  CONSTRAINT [DF_Transactions_CreatedAt]  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Transactions] ADD  CONSTRAINT [DF_Transactions_UpdatedAt]  DEFAULT (getdate()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[UserChallenges] ADD  DEFAULT ((0)) FOR [ProgressEXP]
+GO
+ALTER TABLE [dbo].[UserChallenges] ADD  DEFAULT ((0)) FOR [IsCompleted]
+GO
+ALTER TABLE [dbo].[UserFollows] ADD  DEFAULT (getdate()) FOR [FollowDate]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((1)) FOR [UserLevel]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((0)) FOR [CurrentEXP]
+GO
+ALTER TABLE [dbo].[Users] ADD  DEFAULT ((50)) FOR [Gems]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF_Users_Role]  DEFAULT ('USER') FOR [Role]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF_Users_CreatedAt]  DEFAULT (getdate()) FOR [CreatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF_Users_UpdatedAt]  DEFAULT (getdate()) FOR [UpdatedAt]
+GO
+ALTER TABLE [dbo].[Users] ADD  CONSTRAINT [DF_Users_IsActive]  DEFAULT ((1)) FOR [IsActive]
+GO
+ALTER TABLE [dbo].[Wishlists] ADD  DEFAULT (getdate()) FOR [AddedDate]
+GO
+ALTER TABLE [dbo].[Achievements]  WITH CHECK ADD  CONSTRAINT [FK_Achievements_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Achievements] CHECK CONSTRAINT [FK_Achievements_Users]
+GO
+ALTER TABLE [dbo].[BookCategories]  WITH CHECK ADD  CONSTRAINT [FK_BC_Books] FOREIGN KEY([BookID])
+REFERENCES [dbo].[Books] ([BookID])
+GO
+ALTER TABLE [dbo].[BookCategories] CHECK CONSTRAINT [FK_BC_Books]
+GO
+ALTER TABLE [dbo].[BookCategories]  WITH CHECK ADD  CONSTRAINT [FK_BC_Categories] FOREIGN KEY([CategoryID])
+REFERENCES [dbo].[Categories] ([CategoryID])
+GO
+ALTER TABLE [dbo].[BookCategories] CHECK CONSTRAINT [FK_BC_Categories]
+GO
+ALTER TABLE [dbo].[ChatMessages]  WITH CHECK ADD  CONSTRAINT [FK_Chat_Users] FOREIGN KEY([SenderID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[ChatMessages] CHECK CONSTRAINT [FK_Chat_Users]
+GO
+ALTER TABLE [dbo].[Notifications]  WITH CHECK ADD  CONSTRAINT [FK_Notifications_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Notifications] CHECK CONSTRAINT [FK_Notifications_Users]
+GO
+ALTER TABLE [dbo].[ReadingProgress]  WITH CHECK ADD  CONSTRAINT [FK_Progress_Books] FOREIGN KEY([BookID])
+REFERENCES [dbo].[Books] ([BookID])
+GO
+ALTER TABLE [dbo].[ReadingProgress] CHECK CONSTRAINT [FK_Progress_Books]
+GO
+ALTER TABLE [dbo].[ReadingProgress]  WITH CHECK ADD  CONSTRAINT [FK_Progress_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[ReadingProgress] CHECK CONSTRAINT [FK_Progress_Users]
+GO
+ALTER TABLE [dbo].[Redemptions]  WITH CHECK ADD  CONSTRAINT [FK_Redemptions_Rewards] FOREIGN KEY([RewardID])
+REFERENCES [dbo].[Rewards] ([RewardID])
+GO
+ALTER TABLE [dbo].[Redemptions] CHECK CONSTRAINT [FK_Redemptions_Rewards]
+GO
+ALTER TABLE [dbo].[Redemptions]  WITH CHECK ADD  CONSTRAINT [FK_Redemptions_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Redemptions] CHECK CONSTRAINT [FK_Redemptions_Users]
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD  CONSTRAINT [FK_Reviews_Books] FOREIGN KEY([BookID])
+REFERENCES [dbo].[Books] ([BookID])
+GO
+ALTER TABLE [dbo].[Reviews] CHECK CONSTRAINT [FK_Reviews_Books]
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD  CONSTRAINT [FK_Reviews_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Reviews] CHECK CONSTRAINT [FK_Reviews_Users]
+GO
+ALTER TABLE [dbo].[Transactions]  WITH CHECK ADD  CONSTRAINT [FK_Transactions_Books] FOREIGN KEY([BookID])
+REFERENCES [dbo].[Books] ([BookID])
+GO
+ALTER TABLE [dbo].[Transactions] CHECK CONSTRAINT [FK_Transactions_Books]
+GO
+ALTER TABLE [dbo].[Transactions]  WITH CHECK ADD  CONSTRAINT [FK_Transactions_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Transactions] CHECK CONSTRAINT [FK_Transactions_Users]
+GO
+ALTER TABLE [dbo].[UserChallenges]  WITH CHECK ADD  CONSTRAINT [FK_UC_Challenges] FOREIGN KEY([ChallengeID])
+REFERENCES [dbo].[Challenges] ([ChallengeID])
+GO
+ALTER TABLE [dbo].[UserChallenges] CHECK CONSTRAINT [FK_UC_Challenges]
+GO
+ALTER TABLE [dbo].[UserChallenges]  WITH CHECK ADD  CONSTRAINT [FK_UC_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[UserChallenges] CHECK CONSTRAINT [FK_UC_Users]
+GO
+ALTER TABLE [dbo].[UserFollows]  WITH CHECK ADD  CONSTRAINT [FK_Followee] FOREIGN KEY([FolloweeID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[UserFollows] CHECK CONSTRAINT [FK_Followee]
+GO
+ALTER TABLE [dbo].[UserFollows]  WITH CHECK ADD  CONSTRAINT [FK_Follower] FOREIGN KEY([FollowerID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[UserFollows] CHECK CONSTRAINT [FK_Follower]
+GO
+ALTER TABLE [dbo].[Wishlists]  WITH CHECK ADD  CONSTRAINT [FK_Wishlist_Books] FOREIGN KEY([BookID])
+REFERENCES [dbo].[Books] ([BookID])
+GO
+ALTER TABLE [dbo].[Wishlists] CHECK CONSTRAINT [FK_Wishlist_Books]
+GO
+ALTER TABLE [dbo].[Wishlists]  WITH CHECK ADD  CONSTRAINT [FK_Wishlist_Users] FOREIGN KEY([UserID])
+REFERENCES [dbo].[Users] ([UserID])
+GO
+ALTER TABLE [dbo].[Wishlists] CHECK CONSTRAINT [FK_Wishlist_Users]
+GO
+ALTER TABLE [dbo].[Reviews]  WITH CHECK ADD CHECK  (([Rating]>=(1) AND [Rating]<=(5)))
+GO
+USE [master]
+GO
+ALTER DATABASE [READOPIA] SET  READ_WRITE 
+GO

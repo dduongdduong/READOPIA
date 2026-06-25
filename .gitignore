@@ -1,0 +1,5 @@
+node_modules/
+dist/
+set up_exe/
+*.exe
+*.jar

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đổi Quà | Readopia®</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="rewards.css">
+    <link rel="stylesheet" href="notification.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="profile-modal.css">
+</head>
+<body>
+
+    <header class="floema-header">
+        <div class="logo-area">
+            <span class="brand">Readopia®</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">Thư viện</a>
+            <a href="backpack.html" class="nav-link">Balo của tôi</a>
+            <a href="history.html" class="nav-link">Lịch sử đọc</a>
+            <a href="wishlist.html" class="nav-link">Sách yêu thích</a>
+            <a href="halloffame.html" class="nav-link">Bảng vàng</a>
+            <a href="challenges.html" class="nav-link">Thử thách</a>
+            <a href="rewards.html" class="nav-link active">Đổi Quà</a>
+            <a href="chat.html" class="nav-link">Nhắn tin</a>
+        </nav>
+
+        <div class="user-area" id="userMenu">
+            <span id="displayUsername" class="username">Đang tải...</span>
+            <i class="fa-solid fa-chevron-down"></i>
+            <div class="dropdown-menu" id="logoutDropdown">
+                <a href="#" id="btnProfile" onclick="openProfileModal(event)"><i class="fa-solid fa-user-pen"></i> Hồ sơ cá nhân</a>
+                <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="floema-container">
+
+        <section class="page-header">
+            <div class="page-header-left">
+                <h1>Kho Quà Tặng</h1>
+                <p>Dùng Gems tích lũy được từ các thử thách để đổi lấy những phần thưởng xứng đáng.</p>
+            </div>
+            <div class="gem-balance-card">
+                <div class="gem-balance-label">Gems của bạn</div>
+                <div class="gem-balance-value">
+                    <i class="fa-solid fa-gem"></i>
+                    <span id="gemBalance">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Danh sách phần thưởng -->
+        <section>
+            <h2 class="section-heading"><i class="fa-solid fa-gift"></i> Phần thưởng hiện có</h2>
+            <div class="rewards-grid" id="rewardsGrid">
+                <div class="grid-empty">
+                    <i class="fa-solid fa-circle-notch fa-spin"></i>
+                    Đang tải danh sách phần thưởng...
+                </div>
+            </div>
+        </section>
+
+        <!-- Lịch sử đổi quà -->
+        <section>
+            <h2 class="section-heading"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử đổi quà</h2>
+            <div class="history-table-wrap">
+                <table id="historyTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Phần thưởng</th>
+                            <th>Chi phí</th>
+                            <th>Ngày đổi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="4" class="history-empty">Đang tải lịch sử...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="floema-footer">
+        <div class="footer-content floema-container">
+            <div class="brand-footer">Readopia®</div>
+            <p>Designed for readers. Made for life.</p>
+        </div>
+    </footer>
+
+    <!-- Confirm modal (inject bằng JS) -->
+
+    <script src="modal.js"></script>
+    <script src="config.js"></script>
+    <script src="rewards.js"></script>
+    <script src="notification.js"></script>
+    <script src="profile-modal.js"></script>
+</body>
+</html>

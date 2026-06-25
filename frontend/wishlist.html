@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sách yêu thích | Readopia®</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="wishlist.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="profile-modal.css">
+    <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+
+    <header class="floema-header">
+        <div class="logo-area">
+            <span class="brand">Readopia®</span>
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">Thư viện</a>
+            <a href="backpack.html" class="nav-link">Balo của tôi</a>
+            <a href="history.html" class="nav-link">Lịch sử đọc</a>
+            <a href="wishlist.html" class="nav-link active">Sách yêu thích</a>
+            <a href="halloffame.html" class="nav-link">Bảng vàng</a>
+            <a href="challenges.html" class="nav-link">Thử thách</a>
+            <a href="chat.html" class="nav-link">Nhắn tin</a>
+        </nav>
+
+        <div class="user-area" id="userMenu">
+            <span id="displayUsername" class="username">Đang tải...</span>
+            <i class="fa-solid fa-chevron-down"></i>
+            <div class="dropdown-menu" id="logoutDropdown">
+                <a href="#" id="btnProfile" onclick="openProfileModal(event)"><i class="fa-solid fa-user-pen"></i> Hồ sơ cá nhân</a>
+                <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="floema-container">
+        <section class="page-header">
+            <h1 class="page-title">Góc lưu giữ cảm xúc</h1>
+            <p class="page-subtitle">Bộ sưu tập những tác phẩm bạn hằng mong muốn. Hãy rước các em ấy về Balo ngay khi có thể nhé.</p>
+        </section>
+
+        <section class="wishlist-section">
+            <div class="wishlist-meta">
+                <span id="wishlistCount">Đang tải bộ sưu tập...</span>
+            </div>
+            
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <i class="fa-regular fa-heart empty-icon"></i>
+                <h3>Bạn chưa yêu thích cuốn sách nào</h3>
+                <p>Khám phá thư viện rộng lớn và đánh dấu những cuốn sách bạn muốn đọc nhé.</p>
+                <button class="btn-primary" onclick="window.location.href='home.html'">Đến Thư viện ngay</button>
+            </div>
+
+            <div class="wishlist-grid" id="wishlistGrid">
+                </div>
+        </section>
+    </main>
+
+    <footer class="floema-footer">
+        <div class="footer-content floema-container">
+            <div class="brand-footer">Readopia®</div>
+            <p>Designed for readers. Made for life.</p>
+        </div>
+    </footer>
+
+    <script src="modal.js"></script>
+    <script src="config.js"></script>
+    <script src="wishlist.js"></script>
+    <script src="profile-modal.js"></script>
+    <script src="notification.js"></script>
+</body>
+</html>

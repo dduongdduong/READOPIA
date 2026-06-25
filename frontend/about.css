@@ -1,0 +1,305 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Arimo', sans-serif;
+    background-color: #241F1D; 
+    color: #4A3E3D;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+h1, h2 { 
+    font-family: 'Merriweather', 
+    serif; font-weight: 300; 
+}
+
+.desk-glow {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(212,163,115,0.15) 0%, transparent 60%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.ambient-dust {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(circle, rgba(250,245,239,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: drift 60s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes drift {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(-800px) translateX(200px); }
+}
+
+.hint-text {
+    position: absolute;
+    top: 12%;
+    color: #D4A373;
+    font-style: italic;
+    font-family: 'Merriweather', serif;
+    font-size: 14px;
+    opacity: 0.7;
+    transition: opacity 0.5s;
+    pointer-events: none;
+}
+
+.polaroid {
+    position: absolute;
+    background: #FAF5EF;
+    padding: 10px 10px 35px 10px;
+    box-shadow: 5px 15px 25px rgba(0,0,0,0.4);
+    border-radius: 2px;
+    width: 180px;
+    text-align: center;
+    font-family: 'Merriweather', serif;
+    font-size: 12px;
+    color: #5C4A42;
+    transition: transform 0.3s;
+    z-index: 0;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    filter: sepia(30%);
+}
+
+.tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 25px;
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+}
+
+.left-deco {
+    left: 10%;
+    top: 25%;
+    transform: rotate(-8deg);
+    animation: float1 6s ease-in-out infinite;
+}
+
+.right-deco {
+    right: 10%;
+    top: 35%;
+    transform: rotate(6deg);
+    animation: float2 7s ease-in-out infinite;
+}
+
+@keyframes float1 {
+    0%, 100% { 
+        transform: rotate(-8deg) translateY(0); }
+    50% { 
+        transform: rotate(-6deg) translateY(-10px); }
+}
+@keyframes float2 {
+    0%, 100% { 
+        transform: rotate(6deg) translateY(0); }
+    50% { 
+        transform: rotate(8deg) translateY(-15px); }
+}
+
+@media (max-width: 900px) {
+    .polaroid { 
+        display: none; }
+}
+
+.scene {
+    perspective: 1500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.book {
+    position: relative;
+    width: 300px;
+    height: 440px;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+    cursor: pointer;
+}
+
+.book.is-open {
+    transform: translateX(150px);
+}
+
+.leaf {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1), z-index 0.5s;
+    transform-style: preserve-3d;
+    border-radius: 4px 16px 16px 4px;
+    box-shadow: 5px 10px 20px rgba(0,0,0,0.3);
+}
+
+#leaf1 { 
+    z-index: 3; }
+#leaf2 { 
+    z-index: 2; }
+#leaf3 { 
+    z-index: 1; }
+
+.leaf.flipped {
+    transform: rotateY(-180deg);
+    box-shadow: -5px 10px 20px rgba(0,0,0,0.3);
+}
+
+#leaf1.flipped { 
+    z-index: 1; }
+#leaf2.flipped { 
+    z-index: 2; }
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; 
+    border-radius: 4px 16px 16px 4px;
+}
+
+.page.back {
+    transform: rotateY(180deg);
+    border-radius: 16px 4px 4px 16px;
+    box-shadow: inset -5px 0 15px rgba(140, 109, 83, 0.1);
+}
+
+.cover-front {
+    background: linear-gradient(135deg, #A87F5F, #8C6D53);
+    color: #FAF5EF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 2px solid #5C4A42;
+}
+
+.cover-back {
+    background: #8C6D53;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cover-ornament {
+    border: 1px solid rgba(250, 245, 239, 0.3);
+    width: 85%;
+    height: 90%;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.book-title {
+    font-size: 30px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.divider {
+    width: 40px; height: 1px; background-color: #FAF5EF; opacity: 0.5; margin-bottom: 20px;
+}
+
+.mini-brand { 
+    font-size: 11px; 
+    letter-spacing: 4px; 
+    opacity: 0.8; 
+    margin-bottom: 20px; 
+    color: #FAF5EF;
+}
+.book-author { 
+    font-size: 13px; 
+    letter-spacing: 1px; 
+}
+
+.page-content {
+    background-color: #FAF5EF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.avatar-frame {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 3px solid #EAE1D8;
+    box-shadow: 0 10px 20px rgba(140, 109, 83, 0.15);
+    overflow: hidden;
+}
+
+.avatar-frame img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    filter: sepia(15%);
+}
+
+.creator-name { 
+    font-size: 22px; 
+    color: #3D3231; 
+    margin-bottom: 4px; 
+}
+.creator-role { 
+    font-size: 10px; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    color: #D4A373; 
+    margin-bottom: 12px; 
+    font-weight: 600; 
+}
+.creator-bio { 
+    font-size: 13px; 
+    color: #7A6E67; 
+    line-height: 1.6; 
+}
+
+.btn-return {
+    position: absolute;
+    bottom: 30px;
+    text-decoration: none;
+    color: #D4A373;
+    font-size: 13px;
+    opacity: 0.8;
+    transition: 0.3s;
+    z-index: 20;
+}
+.btn-return:hover { 
+    opacity: 1; 
+}
+
+@media (max-width: 600px) {
+    .scene { transform: scale(0.7); }
+}

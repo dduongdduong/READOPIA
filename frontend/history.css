@@ -1,0 +1,95 @@
+:root {
+    --bg-color: #F8F7F4;       
+    --text-main: #3A2A1E;      
+    --text-muted: #8A7B71;     
+    --card-bg: #FFFFFF;        
+    --accent: #B88655;         
+    --border-color: #E6E2D8;   
+    --star-color: #D4AF37;     
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background-color: var(--bg-color); color: var(--text-main); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+.floema-container { padding: 0 50px; max-width: 1400px; margin: 0 auto; }
+
+.floema-header {
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 20px 50px; position: sticky; top: 0; 
+    background-color: var(--bg-color); 
+    z-index: 100;
+}
+.logo-area { display: flex; align-items: center; gap: 15px; }
+.brand { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--text-main); }
+.search-icon { font-size: 16px; color: var(--text-main); cursor: pointer; }
+
+.nav-links { display: flex; gap: 30px; }
+.nav-link { text-decoration: none; color: var(--text-muted); font-size: 14px; font-weight: 500; font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 1px; transition: color 0.2s ease; }
+.nav-link:hover { color: var(--text-main); }
+.nav-link.active { color: var(--text-main); font-weight: 700; position: relative; }
+.nav-link.active::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: var(--text-main); }
+
+.user-area { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14px; cursor: pointer; color: var(--text-main); position: relative; font-family: var(--font-heading); text-transform: lowercase; }
+.dropdown-menu { position: absolute; top: 150%; right: 0; background: #FFF; border: 1px solid var(--border-color); border-radius: 12px; display: none; box-shadow: 0 10px 30px rgba(58,42,30,0.05); overflow: hidden; min-width: 150px; }
+.dropdown-menu a { display: block; padding: 12px 20px; color: var(--text-main); text-decoration: none; font-size: 13px; }
+.dropdown-menu a:hover { background: var(--bg-color); }
+
+.page-header { padding: 50px 0 30px; border-bottom: 1px solid var(--border-color); margin-bottom: 30px; }
+.page-title { font-family: var(--font-heading); font-size: 42px; font-weight: 600; margin-bottom: 15px; letter-spacing: -0.5px; }
+.page-subtitle { font-size: 16px; color: var(--text-muted); max-width: 600px; line-height: 1.6; }
+
+.stats-section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+.stat-card {
+    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
+    padding: 25px; display: flex; align-items: center; gap: 20px;
+}
+.stat-icon {
+    width: 50px; height: 50px; background: var(--bg-color); border-radius: 50%;
+    display: flex; justify-content: center; align-items: center; color: var(--text-main); font-size: 20px;
+}
+.stat-info h3 { font-family: var(--font-heading); font-size: 28px; font-weight: 600; line-height: 1.1; margin-bottom: 5px; }
+.stat-info p { font-size: 13px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.history-meta { margin-bottom: 25px; font-size: 14px; font-weight: 500; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.history-list { display: flex; flex-direction: column; gap: 20px; padding-bottom: 80px; }
+
+.history-item {
+    background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
+    padding: 20px; display: flex; align-items: center; gap: 25px; transition: transform 0.2s, box-shadow 0.2s;
+}
+.history-item:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(58,42,30,0.05); }
+
+.hi-cover { width: 70px; height: 105px; border-radius: 6px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+
+.hi-details { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.hi-title { font-family: var(--font-heading); font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+.hi-author { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+.hi-rating { display: flex; gap: 4px; color: var(--star-color); font-size: 12px; }
+.hi-rating .fa-regular { color: var(--border-color); }
+
+.hi-action { display: flex; flex-direction: column; align-items: flex-end; gap: 15px; border-left: 1px dashed var(--border-color); padding-left: 25px; min-width: 180px;}
+.hi-date { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.hi-date span { color: var(--text-main); font-weight: 600; display: block; margin-top: 4px; font-size: 14px;}
+
+.btn-outline {
+    background: transparent; border: 1px solid var(--text-main); color: var(--text-main);
+    padding: 10px 20px; border-radius: 50px; font-family: var(--font-heading); font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s ease; width: 100%;
+}
+.btn-outline:hover { background: var(--text-main); color: #FFF; }
+
+.empty-state { text-align: center; padding: 60px 0; }
+.empty-icon { font-size: 40px; color: var(--border-color); margin-bottom: 15px; }
+.empty-state h3 { font-family: var(--font-heading); font-size: 20px; margin-bottom: 8px; }
+.empty-state p { color: var(--text-muted); font-size: 14px; }
+
+.floema-footer { background: var(--text-main); color: var(--bg-color); padding: 40px 0; margin-top: 40px; text-align: center; }
+.brand-footer { font-family: var(--font-heading); font-size: 20px; font-weight: 600; margin-bottom: 10px; opacity: 0.8;}
+.floema-footer p { font-size: 13px; opacity: 0.6; }
+
+.pagination-bar { display:flex; gap:6px; justify-content:center; padding:28px 0 8px; flex-wrap:wrap; }
+.page-btn { min-width:36px; height:36px; padding:0 10px; border-radius:10px; border:1.5px solid var(--border-color,#E6E2D8); background:transparent; font-family:'Outfit',sans-serif; font-size:14px; cursor:pointer; color:var(--text-main,#3A2A1E); transition:all .15s; }
+.page-btn:hover:not(:disabled) { background:var(--border-color,#E6E2D8); }
+.page-btn.active { background:var(--text-main,#3A2A1E); color:#FFF; border-color:var(--text-main,#3A2A1E); }
+.page-btn:disabled { opacity:.35; cursor:not-allowed; }

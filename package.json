@@ -1,0 +1,54 @@
+{
+  "name": "readopia",
+  "version": "1.0.0",
+  "description": "Readopia - Ứng dụng đọc sách gamification",
+  "main": "frontend/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^42.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.readopia.app",
+    "productName": "Readopia",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "frontend/**/*",
+      "!frontend/node_modules"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/target/backend-0.0.1-SNAPSHOT.jar",
+        "to": "backend.jar"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "frontend/assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "frontend/assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "frontend/assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thử thách | Readopia®</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="challenges.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="profile-modal.css">
+    <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+
+    <header class="floema-header">
+        <div class="logo-area">
+            <span class="brand">Readopia®</span>
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">Thư viện</a>
+            <a href="backpack.html" class="nav-link">Balo của tôi</a>
+            <a href="history.html" class="nav-link">Lịch sử đọc</a>
+            <a href="wishlist.html" class="nav-link">Sách yêu thích</a>
+            <a href="halloffame.html" class="nav-link">Bảng vàng</a>
+            <a href="challenges.html" class="nav-link active">Thử thách</a>
+            <a href="chat.html" class="nav-link">Nhắn tin</a>
+        </nav>
+
+        <div class="user-area" id="userMenu">
+            <span id="displayUsername" class="username">Đang tải...</span>
+            <i class="fa-solid fa-chevron-down"></i>
+            <div class="dropdown-menu" id="logoutDropdown">
+                <a href="#" id="btnProfile" onclick="openProfileModal(event)"><i class="fa-solid fa-user-pen"></i> Hồ sơ cá nhân</a>
+                <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="floema-container">
+        <section class="page-header">
+            <div class="header-content">
+                <h1 class="page-title">Vượt lên chính mình</h1>
+                <p class="page-subtitle">Tham gia các thử thách đọc sách để duy trì thói quen, tích lũy điểm thưởng và ghi tên mình lên Bảng Vàng danh dự.</p>
+            </div>
+            <div class="user-gem-balance">
+                <span>Số dư hiện tại</span>
+                <h2><i class="fa-solid fa-gem"></i> <span id="gemBalance">0</span></h2>
+            </div>
+        </section>
+
+        <section class="challenge-section">
+            <h2 class="section-heading">Nhiệm vụ của bạn</h2>
+            <div class="challenge-grid" id="activeChallengesGrid">
+                </div>
+        </section>
+
+        <section class="challenge-section" style="margin-top: 50px;">
+            <h2 class="section-heading">Khám phá thử thách mới</h2>
+            <div class="challenge-grid" id="newChallengesGrid">
+                </div>
+        </section>
+    </main>
+
+    <footer class="floema-footer">
+        <div class="footer-content floema-container">
+            <div class="brand-footer">Readopia®</div>
+            <p>Designed for readers. Made for life.</p>
+        </div>
+    </footer>
+
+    <script src="modal.js"></script>
+    <script src="config.js"></script>
+    <script src="challenges.js"></script>
+    <script src="profile-modal.js"></script>
+    <script src="notification.js"></script>
+</body>
+</html>

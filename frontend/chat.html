@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin nhắn | Readopia®</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+
+    <header class="floema-header">
+        <div class="logo-area">
+            <span class="brand">Readopia®</span>
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">Thư viện</a>
+            <a href="backpack.html" class="nav-link">Balo của tôi</a>
+            <a href="history.html" class="nav-link">Lịch sử đọc</a>
+            <a href="wishlist.html" class="nav-link">Sách yêu thích</a>
+            <a href="halloffame.html" class="nav-link">Bảng vàng</a>
+            <a href="challenges.html" class="nav-link">Thử thách</a>
+        </nav>
+
+        <div class="user-area">
+            <a href="chat.html" class="btn-icon active" title="Tin nhắn"><i class="fa-solid fa-message"></i></a>
+            <div id="userMenu" style="display: flex; align-items: center; gap: 8px;">
+                <span id="displayUsername" class="username">Đang tải...</span>
+                <i class="fa-solid fa-chevron-down"></i>
+                <div class="dropdown-menu" id="logoutDropdown">
+                    <a href="#" id="btnProfile" onclick="openProfileModal(event)"><i class="fa-solid fa-user-pen"></i> Hồ sơ cá nhân</a>
+                <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="floema-container">
+        <section class="chat-app">
+            
+            <div class="chat-sidebar">
+                <div class="sidebar-header">
+                    <h2 class="sidebar-title">Trò chuyện</h2>
+                    <div class="chat-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="contactSearchInput" placeholder="Tìm kiếm liên hệ...">
+                    </div>
+                </div>
+                
+                <div class="contact-list" id="contactList">
+                    </div>
+            </div>
+
+            <div class="chat-window">
+                <div class="chat-header" id="chatHeader">
+                    <div class="chat-user-info">
+                        <img src="https://i.pinimg.com/736x/ed/fe/2f/edfe2f1b2e00a6eed340d41b6bf8dadc.jpg" alt="Avatar" class="chat-avatar" id="activeAvatar">
+                        <div>
+                            <h3 class="chat-name" id="activeName"> "Chờ hệ thống tải dữ liệu xíu nha~" </h3>
+                            <p class="chat-status"><span class="status-dot online"></span> Đang hoạt động</p>
+                        </div>
+                    </div>
+                    <div class="chat-actions">
+                        <button title="Thông tin"><i class="fa-solid fa-circle-info"></i></button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    </div>
+
+                <div class="chat-input-area">
+                    <button class="btn-attach"><i class="fa-solid fa-paperclip"></i></button>
+                    <input type="text" id="messageInput" placeholder="Nhập tin nhắn của bạn..." autocomplete="off">
+                    <button class="btn-send" id="btnSend"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="floema-footer">
+        <div class="footer-content floema-container">
+            <div class="brand-footer">Readopia®</div>
+            <p>Designed for readers. Made for life.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="chat.js"></script>
+    <script src="profile-modal.js"></script>
+    <script src="notification.js"></script>
+</body>
+</html>

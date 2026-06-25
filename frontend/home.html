@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readopia® — Spaces for people, made for life.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="profile-modal.css">
+</head>
+<body>
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-inner">
+            <div class="search-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Tìm kiếm theo tên sách, tác giả..." autocomplete="off" />
+                <button class="search-clear" id="searchClear" title="Xoá">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <button class="search-close-btn" id="searchCloseBtn">Đóng</button>
+        </div>
+        <div class="search-results-preview" id="searchResultsPreview"></div>
+    </div>
+
+    <header class="floema-header">
+        <div class="logo-area">
+            <span class="brand">Readopia®</span>
+            <i class="fa-solid fa-magnifying-glass search-icon" id="searchIconBtn" title="Tìm kiếm"></i>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link active">Thư viện</a>
+            <a href="backpack.html" class="nav-link">Balo của tôi</a>
+            <a href="history.html" class="nav-link">Lịch sử đọc</a>
+            <a href="wishlist.html" class="nav-link">Sách yêu thích</a>
+            <a href="halloffame.html" class="nav-link">Bảng vàng</a>
+            <a href="challenges.html" class="nav-link">Thử thách</a>
+            <a href="chat.html" class="nav-link">Nhắn tin</a>
+        </nav>
+
+        <div class="user-area" id="userMenu">
+            <span id="displayUsername" class="username">Đang tải...</span>
+            <i class="fa-solid fa-chevron-down"></i>
+            <div class="dropdown-menu" id="logoutDropdown">
+                <a href="#" id="btnProfile" onclick="openProfileModal(event)"><i class="fa-solid fa-user-pen"></i> Hồ sơ cá nhân</a>
+                <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="floema-container">
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1 class="hero-title">Tri thức là mãi mãi.<br>Hãy dành thời gian khám phá.</h1>
+                <p class="hero-subtitle">Hàng ngàn tác phẩm kinh điển và hiện đại đang chờ bạn mở ra. Đọc, ngẫm và sống nhiều cuộc đời khác nhau.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><strong>12K+</strong><span>Tác phẩm</span></div>
+                    <div class="stat-item"><strong>50+</strong><span>Danh mục</span></div>
+                    <div class="stat-item"><strong>2M+</strong><span>Lượt đọc</span></div>
+                </div>
+            </div>
+            
+            <div class="hero-featured">
+                <div class="featured-badge">TÁC PHẨM CỦA TUẦN</div>
+                <img src="https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1631332489i/23288240.jpg" alt="Featured Book">
+                <div class="featured-info">
+                    <h3>Tội ác và Hình phạt</h3>
+                    <p>Fyodor Dostoevsky</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <div class="section-header">
+                <h2 class="section-title">Khám phá theo <span>Danh mục</span></h2>
+            </div>
+            <div class="category-grid" id="categoryGrid">
+                <p class="loading-text">Đang kết nối danh mục...</p>
+            </div>
+        </section>
+
+        <section class="catalog-section">
+            <div class="catalog-meta">
+                <h2 class="section-title">Sách <span>Mới lên kệ</span></h2>
+                <span id="resultCount">Đang kết nối dữ liệu...</span>
+            </div>
+            
+            <div class="product-grid" id="bookGrid">
+                </div>
+            <div class="book-pagination" id="bookPagination" style="display:none"></div>
+        </section>
+    </main>
+
+    <footer class="floema-footer">
+        <div class="footer-content floema-container">
+            <div class="brand">Readopia®</div>
+            <p>Designed for readers. Made for life.</p>
+        </div>
+    </footer>
+
+    <div class="book-modal-overlay" id="bookModal">
+        <div class="book-modal-content">
+            <button class="btn-close-modal" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="modal-header-info">
+                <div class="modal-cover-wrapper">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='240' viewBox='0 0 160 240'%3E%3Crect width='160' height='240' fill='%23E6E2D8'/%3E%3Crect x='40' y='60' width='80' height='100' rx='4' fill='%23C8C0B4'/%3E%3Crect x='50' y='75' width='60' height='6' rx='3' fill='%23A89880'/%3E%3Crect x='50' y='88' width='45' height='4' rx='2' fill='%23B8AEA0'/%3E%3Crect x='50' y='98' width='52' height='4' rx='2' fill='%23B8AEA0'/%3E%3C/svg%3E" alt="Book Cover" class="modal-cover" id="modalBookCover">
+                </div>
+                <div class="modal-meta">
+                    <span class="tag-category" id="modalBookCategory">DANH MỤC</span>
+                    <h2 class="modal-title" id="modalBookTitle">Tên Tác Phẩm</h2>
+                    <p class="modal-author">bởi <span id="modalBookAuthor">Tên Tác Giả</span></p>
+                    
+                    <div class="modal-actions">
+                        <span class="stock-status" id="modalStock"><i class="fa-solid fa-circle-check"></i> Sẵn sàng cho mượn</span>
+                        <button class="btn-borrow" id="btnBorrowModal">Thêm vào Balo</button>
+                        <button class="btn-read-online" id="btnReadOnline" style="display:none" onclick="openReader()">
+                            <i class="fa-solid fa-book-open-reader"></i> Đọc online
+                        </button>
+                    </div>
+                    <div style="margin-top:8px;font-size:14px;color:var(--text-muted)" id="modalRating"></div>
+                </div>
+            </div>
+
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="overview">Tổng quan</button>
+                <button class="tab-btn" data-tab="reviews">Đánh giá (12)</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="tab-content active" id="tab-overview">
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Độ khó</span>
+                            <span class="stat-value highlight">Nâng cao</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Độ dài</span>
+                            <span class="stat-value">671 Trang</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Thời gian đọc</span>
+                            <span class="stat-value">~18 Giờ</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Năm xuất bản</span>
+                            <span class="stat-value">1866</span>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h4 class="card-title"><i class="fa-solid fa-book-open"></i> Tóm tắt tác phẩm</h4>
+                        <p class="card-text" id="modalBookDesc">Nội dung tóm tắt sẽ được cập nhật từ hệ thống dựa trên tác phẩm được chọn. Chúc bạn có những phút giây đọc sách thư giãn.</p>
+                    </div>
+                </div>
+                <div class="tab-content" id="tab-reviews">
+                    <div class="info-card" style="text-align: center; padding: 40px;">
+                        <i class="fa-regular fa-comments" style="font-size: 32px; color: var(--text-muted); margin-bottom: 15px;"></i>
+                        <p class="card-text">Tính năng đánh giá sẽ sớm được cập nhật.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="reader-overlay" id="readerOverlay">
+        <div class="reader-shell">
+
+            <div class="reader-topbar">
+                <button class="reader-btn-back" id="readerBtnBack" onclick="closeReader()">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <div class="reader-book-info">
+                    <span class="reader-book-title" id="readerTitle">Tên sách</span>
+                    <span class="reader-chapter-label" id="readerChapterLabel">Chương 1</span>
+                </div>
+                <div class="reader-topbar-actions">
+                    <button class="reader-btn-icon" id="btnReaderWishlist" title="Thêm vào yêu thích" onclick="toggleReaderWishlist()">
+                        <i class="fa-regular fa-heart" id="readerHeartIcon"></i>
+                    </button>
+                    <button class="reader-btn-icon" id="btnFontMenu" title="Tuỳ chỉnh font">
+                        <i class="fa-solid fa-text-height"></i>
+                    </button>
+                    <button class="reader-btn-icon" id="btnTocToggle" title="Mục lục">
+                        <i class="fa-solid fa-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="reader-font-panel" id="readerFontPanel">
+                <div class="font-panel-row">
+                    <span>Cỡ chữ</span>
+                    <div class="font-size-controls">
+                        <button onclick="changeFontSize(-1)">A−</button>
+                        <span id="fontSizeDisplay">18</span>
+                        <button onclick="changeFontSize(1)">A+</button>
+                    </div>
+                </div>
+                <div class="font-panel-row">
+                    <span>Font</span>
+                    <div class="font-family-controls">
+                        <button class="active" onclick="setFont('Outfit')">Outfit</button>
+                        <button onclick="setFont('Georgia')">Georgia</button>
+                        <button onclick="setFont('monospace')">Mono</button>
+                    </div>
+                </div>
+                <div class="font-panel-row">
+                    <span>Nền</span>
+                    <div class="theme-controls">
+                        <button class="theme-btn theme-beige active" onclick="setTheme('beige')" title="Be"></button>
+                        <button class="theme-btn theme-white" onclick="setTheme('white')" title="Trắng"></button>
+                        <button class="theme-btn theme-dark" onclick="setTheme('dark')" title="Tối"></button>
+                        <button class="theme-btn theme-sepia" onclick="setTheme('sepia')" title="Nâu"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reader-body" id="readerBody">
+
+                <aside class="reader-toc" id="readerToc">
+                    <div class="toc-header">Mục lục</div>
+                    <ul class="toc-list" id="tocList"></ul>
+                </aside>
+
+                <div class="reader-page" id="readerPage">
+                    <div class="reader-chapter-heading" id="readerChapterHeading"></div>
+                    <div class="reader-content" id="readerContent">
+                        <div class="reader-loading"><i class="fa-solid fa-spinner fa-spin"></i> Đang tải nội dung...</div>
+                    </div>
+                    <div class="reader-nav">
+                        <button class="reader-nav-btn" id="btnPrevChapter" onclick="changeChapter(-1)">
+                            <i class="fa-solid fa-chevron-left"></i> Chương trước
+                        </button>
+                        <span class="reader-progress" id="readerProgress">1 / 1</span>
+                        <button class="reader-nav-btn" id="btnNextChapter" onclick="changeChapter(1)">
+                            Chương tiếp <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="books-data.js"></script>
+    <script src="covers.js"></script>
+    <script src="modal.js"></script>
+    <script src="reader.js"></script>
+    <script src="config.js"></script>
+    <script src="home.js"></script>
+    <script src="profile-modal.js"></script>
+</body>
+</html>

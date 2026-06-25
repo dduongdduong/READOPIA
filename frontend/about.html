@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghé thăm _readopia_ | Nhật Dương & Trà My</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Arimo:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+    <div class="desk-glow"></div>
+    <div class="ambient-dust"></div>
+
+    <div class="polaroid left-deco">
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=300" alt="Thư viện">
+        <span>Góc Nhỏ Bình Yên</span>
+        <div class="tape"></div>
+    </div>
+
+    <div class="polaroid right-deco">
+        <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=80&w=300" alt="Cà phê">
+        <span>Cà phê & Sách</span>
+        <div class="tape"></div>
+    </div>
+
+    <div class="hint-text" id="hintText">Chạm vào sách để lật từng trang~</div>
+
+    <div class="scene">
+        <div class="book" id="magicBook">
+            
+            <div class="leaf" id="leaf3">
+                <div class="page front page-content">
+                    <h2 class="creator-name" style="font-size: 24px;">Cảm ơn cậu!</h2>
+                    <p class="creator-bio" style="margin-top: 15px;">Vì đã ghé thăm không gian tĩnh lặng này. Chúc cậu có những giờ phút thật chill cùng Readopia nhé!</p>
+                    <div style="font-size: 40px; color: #D4A373; margin-top: 20px;">☕🌿</div>
+                </div>
+                <div class="page back cover-back">
+                    <div class="mini-brand">_READOPIA_ 2026</div>
+                </div>
+            </div>
+
+            <div class="leaf" id="leaf2">
+                <div class="page front page-content">
+                    <div class="avatar-frame">
+                        <img src="https://i.pinimg.com/736x/c6/72/56/c672565be5c27ac16cfef04c17148504.jpg" alt="Trà My">
+                    </div>
+                    <h2 class="creator-name">Trà My</h2>
+                    <span class="creator-role">Art & Soul</span>
+                    <p class="creator-bio">Người thổi hồn vào từng mảng màu. Yêu mùi giấy cũ và muốn mang cảm giác đó lên không gian số.</p>
+                </div>
+                <div class="page back page-content" style="background-color: #F4EBE1;">
+                    <h2 class="creator-name" style="font-size: 20px; color: #8C6D53;">Thủ thư Mèo ú</h2>
+                    <img src="https://i.pinimg.com/736x/9e/05/aa/9e05aa12fcb6768fd7fe1d0c8666b4ed.jpg" alt="Cute Cat" style="width: 120px; border-radius: 12px; margin: 15px 0; border: 2px dashed #D4A373;">
+                    <p class="creator-bio" style="font-style: italic;">"Meow! Đọc sách nhớ giữ trật tự cho tui ngủ nha!"</p>
+                </div>
+            </div>
+
+            <div class="leaf" id="leaf1">
+                <div class="page front cover-front">
+                    <div class="cover-ornament">
+                        <span class="mini-brand">EST. 2026</span>
+                        <h1 class="book-title">The Architects<br>of Readopia</h1>
+                        <div class="divider"></div>
+                        <p class="book-author">Nhật Dương & Trà My</p>
+                    </div>
+                </div>
+                <div class="page back page-content">
+                    <div class="avatar-frame">
+                        <img src="https://i.pinimg.com/736x/0a/da/bd/0adabd591af61a5f3c18d2252ccb9de4.jpg" alt="Nhật Dương">
+                    </div>
+                    <h2 class="creator-name">Nhật Dương</h2>
+                    <span class="creator-role">Logic & Structure</span>
+                    <p class="creator-bio">Người sắp xếp mớ bòng bong thành code gọn gàng. Tin rằng sự dịu dàng bắt nguồn từ một trái tim vững chãi.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <a href="welcome.html" class="btn-return">
+        <i class="fa-solid fa-arrow-left"></i> Rời khỏi góc nhỏ
+    </a>
+
+    <script>
+        const book = document.getElementById('magicBook');
+        const leaves = [
+            document.getElementById('leaf1'),
+            document.getElementById('leaf2'),
+            document.getElementById('leaf3')
+        ];
+        const hintText = document.getElementById('hintText');
+        
+        let currentState = 0; 
+
+        book.addEventListener('click', () => {
+            if (currentState === 0) {
+                book.classList.add('is-open');
+                leaves[0].classList.add('flipped');
+                hintText.style.opacity = '0';
+                currentState = 1;
+            } else if (currentState === 1) {
+                leaves[1].classList.add('flipped');
+                currentState = 2;
+            } else if (currentState === 2) {
+                leaves[1].classList.remove('flipped');
+                leaves[0].classList.remove('flipped');
+                book.classList.remove('is-open');
+                setTimeout(() => { hintText.style.opacity = '0.7'; }, 1000);
+                currentState = 0;
+            }
+        });
+    </script>
+</body>
+</html>

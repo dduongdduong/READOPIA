@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readopia - Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;1,300&family=Arimo:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="portal-wrapper">
+        <div class="portal-card">
+            
+            <div class="portal-left">
+                <div class="brand-intro">
+                    <h3>Ghé Thăm<br>_readopia_</h3>
+                    
+                    <div class="qr-container">
+                        <div class="qr-placeholder">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                    </div>
+
+                    <p class="qr-desc">
+                        Quét mã QR để ghé thăm trang bìa nhỏ xíu, xinh xắn giới thiệu về những người bạn đã làm nên thư viện Readopia nhé!
+                    </p>
+                </div>
+            </div>
+
+            <div class="portal-right">
+                <button class="window-close-btn"><i class="fa-solid fa-xmark"></i></button>
+                
+                <div class="form-box" id="loginBox">
+                    <div class="form-header">
+                        <h2>Đăng nhập</h2>
+                        <p>Chào mừng cậu trở lại với không gian tri thức</p>
+                    </div>
+
+                    <form id="loginForm" class="clean-form">
+                        <div class="input-field">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="loginUsername" placeholder="Tên tài khoản" required>
+                        </div>
+
+                        <div class="input-field">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="loginPassword" placeholder="Mật khẩu" required>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="check-container">
+                                <input type="checkbox"> Ghi nhớ cho lần sau
+                            </label>
+                            <a href="#" class="link-forgot">Quên mật khẩu?</a>
+                        </div>
+
+                        <div id="loginError" class="status-message error"></div>
+                        <button type="submit" class="btn-submit">Bắt đầu đọc sách thoi</button>
+                    </form>
+                    
+                    <p class="switch-form-text">Chưa có thẻ thư viện? <a href="#" id="toRegister">Đăng ký ngay</a></p>
+                </div>
+
+                <div class="form-box hidden" id="registerBox">
+                    <div class="form-header">
+                        <h2>Tạo tài khoản</h2>
+                        <p>Đăng ký thẻ thư viện mới cho riêng bạn</p>
+                    </div>
+
+                    <form id="registerForm" class="clean-form">
+                        <div class="input-field">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="regUsername" placeholder="Tên đăng nhập mới" required>
+                        </div>
+
+                        <div class="input-field">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="email" id="regEmail" placeholder="Địa chỉ Email của bạn" required>
+                        </div>
+
+                        <div class="input-field">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="regPassword" placeholder="Mật khẩu (ít nhất 6 ký tự)" required>
+                        </div>
+
+                        <div id="registerStatus" class="status-message"></div>
+                        <button type="submit" class="btn-submit btn-accent">Đăng ký thẻ mới</button>
+                    </form>
+                    
+                    <p class="switch-form-text">Đã có tài khoản rồi? <a href="#" id="toLogin">Quay lại Đăng nhập</a></p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

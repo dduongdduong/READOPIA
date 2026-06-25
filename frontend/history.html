@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử đọc | Readopia®</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="history.css">
+    <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+
+    <header class="floema-header">
+        <div class="logo-area">
+            <span class="brand">Readopia®</span>
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">Thư viện</a>
+            <a href="backpack.html" class="nav-link">Balo của tôi</a>
+            <a href="history.html" class="nav-link active">Lịch sử đọc</a>
+            <a href="wishlist.html" class="nav-link">Sách yêu thích</a>
+            <a href="halloffame.html" class="nav-link">Bảng vàng</a>
+            <a href="challenges.html" class="nav-link">Thử thách</a>
+            <a href="chat.html" class="nav-link">Nhắn tin</a>
+        </nav>
+
+        <div class="user-area" id="userMenu">
+            <span id="displayUsername" class="username">Đang tải...</span>
+            <i class="fa-solid fa-chevron-down"></i>
+            <div class="dropdown-menu" id="logoutDropdown">
+                <a href="#" id="btnProfile" onclick="openProfileModal(event)"><i class="fa-solid fa-user-pen"></i> Hồ sơ cá nhân</a>
+                <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="floema-container">
+        <section class="page-header">
+            <h1 class="page-title">Hành trình tri thức</h1>
+            <p class="page-subtitle">Nhìn lại những tác phẩm bạn đã hoàn thành. Mỗi cuốn sách là một cuộc đời, một bài học được lưu giữ mãi mãi.</p>
+        </section>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                <div class="stat-info">
+                    <h3 id="statBooksRead">—</h3>
+                    <p>Sách đã đọc</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="stat-info">
+                    <h3 id="statPages">—</h3>
+                    <p>Trang đã lật</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                <div class="stat-info">
+                    <h3 id="statStreak">—</h3>
+                    <p>Ngày đọc liên tiếp</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section">
+            <div class="history-meta">
+                <span id="historyCount">Đang tải dữ liệu...</span>
+            </div>
+            
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <i class="fa-solid fa-folder-open empty-icon"></i>
+                <h3>Chưa có dữ liệu</h3>
+                <p>Bạn chưa hoàn thành tác phẩm nào. Hãy bắt đầu một cuốn sách mới ngay hôm nay.</p>
+            </div>
+
+            <div class="history-list" id="historyList">
+                </div>
+            <div class="pagination-bar" id="historyPagination" style="display:none"></div>
+        </section>
+    </main>
+
+    <footer class="floema-footer">
+        <div class="footer-content floema-container">
+            <div class="brand-footer">Readopia®</div>
+            <p>Designed for readers. Made for life.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="history.js"></script>
+    <script src="profile-modal.js"></script>
+    <script src="notification.js"></script>
+</body>
+</html>

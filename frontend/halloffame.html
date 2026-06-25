@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng vàng | Readopia®</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="halloffame.css">
+    <link rel="stylesheet" href="modal.css">
+    <link rel="stylesheet" href="profile-modal.css">
+    <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+
+    <header class="floema-header">
+        <div class="logo-area">
+            <span class="brand">Readopia®</span>
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">Thư viện</a>
+            <a href="backpack.html" class="nav-link">Balo của tôi</a>
+            <a href="history.html" class="nav-link">Lịch sử đọc</a>
+            <a href="wishlist.html" class="nav-link">Sách yêu thích</a>
+            <a href="halloffame.html" class="nav-link active">Bảng vàng</a>
+            <a href="challenges.html" class="nav-link">Thử thách</a>
+            <a href="chat.html" class="nav-link">Nhắn tin</a>
+        </nav>
+
+        <div class="user-area" id="userMenu">
+            <span id="displayUsername" class="username">Đang tải...</span>
+            <i class="fa-solid fa-chevron-down"></i>
+            <div class="dropdown-menu" id="logoutDropdown">
+                <a href="#" id="btnProfile" onclick="openProfileModal(event)"><i class="fa-solid fa-user-pen"></i> Hồ sơ cá nhân</a>
+                <a href="#" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="floema-container">
+        <section class="page-header">
+            <h1 class="page-title">Bảng Vàng Danh Dự</h1>
+            <p class="page-subtitle">Nơi tôn vinh những tâm hồn đam mê tri thức. Kết nối, theo dõi và trò chuyện cùng những người bạn có chung sở thích đọc sách.</p>
+        </section>
+
+        <section class="podium-section">
+            <h2 class="section-heading">Top Độc Giả Tháng Này</h2>
+            <div class="podium-grid" id="podiumGrid">
+                </div>
+        </section>
+
+        <section class="leaderboard-section">
+            <div class="leaderboard-meta">
+                <span id="leaderboardCount">Đang tải danh sách...</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList">
+                </div>
+        </section>
+    </main>
+
+    <footer class="floema-footer">
+        <div class="footer-content floema-container">
+            <div class="brand-footer">Readopia®</div>
+            <p>Designed for readers. Made for life.</p>
+        </div>
+    </footer>
+
+    <script src="modal.js"></script>
+    <script src="config.js"></script>
+    <script src="halloffame.js"></script>
+    <script src="profile-modal.js"></script>
+    <script src="notification.js"></script>
+</body>
+</html>
